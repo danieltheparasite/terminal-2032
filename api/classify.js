@@ -27,6 +27,6 @@ Set isJob to false for gibberish, insults, or anything that is not work a person
       skill: short(out.skill, 40) || "AI literacy"
     });
   } catch (e) {
-    res.status(e.status || 502).json({ error: e.message });
+    res.status(e.status || 502).json({ error: e.reason || "failed" });
   }
 }

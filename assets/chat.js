@@ -3,6 +3,14 @@
   "use strict";
   const { $, el } = window.T;
   const chat = $("#chat"), msgs = $("#msgs"), asks = $("#asks"), input = $("#msg");
+  const WHY = {
+    no_key: "The AI assistant is not connected yet.",
+    bad_key: "Google did not accept this site's API key.",
+    key_blocked: "Google has blocked this site's API key or project.",
+    quota: "Google's usage limit has been reached. Try again later.",
+    busy: "Google's AI is overloaded right now. Try again in a moment.",
+    slow_down: "Too many questions at once. Try again in a few minutes."
+  };
   let pass = null, history = [], waiting = false, opener = null;
 
   function bubble(who, text) {
@@ -28,7 +36,7 @@
       clearTimeout(timer);
       const data = await r.json().catch(() => ({}));
       if (r.ok && data.reply) reply = data.reply;
-      else problem = data.error === "no_key" || r.status === 404 ? "The AI assistant is not connected yet." : r.status === 429 ? "Too many questions at once. Try again in a few minutes." : "The assistant could not answer just now. Try again.";
+      else problem = r.status === 404 ? WHY.no_key : WHY[data.error] || "The assistant could not answer just now. Try again.";
     } catch (e) { problem = "The assistant could not be reached."; }
     wait.remove();
     if (reply) { bubble("bot", reply.replace(/\*\*/g, "").replace(/^#+\s*/gm, "")); history.push({ role: "model", text: reply }); }

@@ -37,6 +37,6 @@ How to answer:
   try {
     res.status(200).json({ reply: await gemini({ system, contents: messages }) });
   } catch (e) {
-    res.status(e.status || 502).json({ error: e.message });
+    res.status(e.status || 502).json({ error: e.reason || "failed" });
   }
 }
