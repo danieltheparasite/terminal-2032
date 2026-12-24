@@ -237,6 +237,7 @@ window.JOBS = (function () {
   return {
     find, search, BROAD,
     count: entries.length,
+    list: () => [...new Map(entries.map(e => [e.label, { label: e.label, dir: e.job.dir }])).values()],
     report: REPORT.map(r => exact.get(key(r[0])).job).filter(j => !seen.has(j.name) && seen.add(j.name)),
     byName: n => (exact.get(key(n)) || {}).job
   };

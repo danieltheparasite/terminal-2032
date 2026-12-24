@@ -58,5 +58,5 @@ window.T = (function () {
   const bar = () => { const max = document.documentElement.scrollHeight - innerHeight; const p = $("#prog"); if (p) p.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; };
   addEventListener("scroll", bar, { passive: true }); bar();
 
-  return { $, $$, el, sv, calm, sign, press, seen, col, themed, LOGO };
+  return { $, $$, el, sv, calm, sign, press, seen, col, themed, recolor, LOGO };
 })();
