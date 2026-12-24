@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Roles and transitions · Terminal 2032</title>
+  <meta name="description" content="The fastest-growing and fastest-shrinking roles to 2032 and the routes between them.">
+  <meta name="theme-color" content="#0c0d10">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/base.css">
+</head>
+<body data-page="roles">
+<header></header>
+<main>
+<section class="phero"><div class="wrap">
+  <h1>Which roles <span>to hire, move or retrain</span></h1>
+  <p class="lede">The fastest-growing and fastest-shrinking roles employers name, and the routes between them.</p>
+  <div class="keys"><div><b>6 in 10</b><span>moves from a shrinking to a growing role cross job families</span></div><div><b>96%</b><span>of those moves need upskilling</span></div><div><b>44%</b><span>of roles closest to a shrinking job are shrinking too</span></div><div><b>4% vs 12%</b><span>average growth of roles related to shrinking and to growing jobs</span></div></div>
+</div></section>
+<div class="board top">
+  <div class="wrap">
+    <div class="boardtop mono"><span>Departures &amp; arrivals · change in jobs by 2032</span><button id="hold" class="mono" type="button" aria-pressed="false">Pause board</button></div>
+    <div id="flaps"></div>
+  </div>
+</div>
+<div class="ticker" aria-hidden="true"><div class="tk" id="tk1"></div><div class="tk" id="tk2"></div></div>
+<section class="gate" id="explore"><div class="wrap">
+  <div class="ghead">
+    <div><span class="sign mono">Role explorer</span><h2>Seats and <span>connecting flights</span></h2></div>
+    <p class="lede muted">Pick a named role to see how its numbers change to 2032 and where its people can move. Rows on the board above open here too.</p>
+  </div>
+  <div class="pick"><label class="mono" for="sel">Role</label><select id="sel"></select></div>
+  <div class="after">
+    <div class="card">
+      <h3>Seats on the flight</h3>
+      <div class="count"><div id="seats">100</div><p class="muted" id="seattext"></p></div>
+      <svg class="cabin" id="plane" viewBox="0 0 640 186" role="img" aria-label="Cabin seat map showing the change in jobs"></svg>
+      <div class="key mono"><span><i style="background:var(--ink)"></i>Stays</span><span><i style="background:var(--arr);border-color:var(--arr)"></i>Added</span><span><i style="border-color:var(--dep)"></i>Gone</span></div>
+      <div class="fly"><button class="btn" id="play" type="button">Fly it</button><input type="range" id="year" min="2027" max="2032" step="0.05" value="2032" aria-label="Year"><b class="mono" id="yl">2032</b></div>
+      <p class="muted mono" style="margin-top:.5rem">The report gives 2027 and 2032. Years between are a straight line.</p>
+    </div>
+    <div class="card">
+      <h3>Connecting flights</h3>
+      <svg id="routes" viewBox="0 0 420 300" role="img" aria-label="Where people in this role can move"></svg>
+      <p id="routenote"></p>
+    </div>
+  </div>
+</div></section>
+<section class="gate" id="lists"><div class="wrap">
+  <div class="ghead">
+    <div><span class="sign mono">The two lists</span><h2>Fastest growth, <span>biggest numbers</span></h2></div>
+    <p class="lede muted">Percentage growth and headcount are different lists. A small fast role can add far fewer jobs than a large slow one.</p>
+  </div>
+  <div class="two">
+    <div><h3>Fastest growing, %</h3><div id="upP"></div><h3 style="margin-top:2.4rem">Most jobs added, millions</h3><div id="upM"></div></div>
+    <div><h3>Fastest shrinking, %</h3><div id="dnP"></div><h3 style="margin-top:2.4rem">Most jobs lost, millions</h3><div id="dnM"></div></div>
+  </div>
+  <p class="plain">Also on the report's lists without a figure in its text: environmental engineers, solar energy engineers, electric and autonomous vehicle specialists (growing); accounting clerks, bank tellers, legal secretaries, customer service, executive assistants, handicraft workers and door-to-door sellers (shrinking).</p>
+</div></section>
+<section class="gate"><div class="wrap">
+  <div class="ghead">
+    <div><span class="sign mono">For your organisation</span><h2>Three moves <span>for talent leaders</span></h2></div>
+    <p class="lede muted">Our reading of the findings, offered as a starting point. These are suggestions, not report recommendations.</p>
+  </div>
+  <div class="moves"><div><h3>Map exits before you need them</h3><p>For each shrinking role, name the growing role people could reach and the skills between the two.</p></div><div><h3>Start early</h3><p>Some groups, such as web developers and testers, are expected to have fewer close routes by 2032 than today.</p></div><div><h3>Look past job families</h3><p>Most viable moves cross families. Screen for skills and evidence, not job titles.</p></div></div>
+</div></section>
+</main>
+<footer data-full></footer>
+<script src="assets/common.js"></script>
+<script src="assets/jobs.js"></script>
+<script src="assets/roles.js"></script>
+</body>
+</html>
